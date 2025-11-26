@@ -1,0 +1,85 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Color_Generator___MobApp.MainPage">
+    <ContentPage.Resources>
+        <Color x:Key="Primary">#ab3527</Color>
+        <Color x:Key="Secondary">#775753</Color>
+        <Color x:Key="Tertiary">#705c2e</Color>
+    </ContentPage.Resources>
+
+    <Grid x:Name="Container">
+
+        <Image x:Name="imgBackground"
+               Source="samuraii.jpg"
+               Aspect="AspectFill"
+               Opacity="0.5"
+               HorizontalOptions="Fill"
+               VerticalOptions="Fill" />
+         
+        <Frame Margin="10, 0, 10, 0" VerticalOptions="Center" BackgroundColor="Transparent">
+            <VerticalStackLayout Spacing="20" VerticalOptions="Center">
+                <Label FontAttributes="Bold"
+                       TextColor="White"
+                       FontSize="Large"
+                       HorizontalTextAlignment="Center"
+                       Text="Color Generator" />
+
+                <Label Text="Red Value:" TextColor="White"/>
+                <Slider x:Name="sldRed"
+                        MaximumTrackColor="{StaticResource Tertiary}"
+                        MinimumTrackColor="{StaticResource Secondary}"
+                        ThumbColor="{StaticResource Secondary}"
+                         ThumbImageSource="samuraihead.png"
+                        ValueChanged="slider_ValueChanged" />
+
+                <Label Text="Green Value:" TextColor="White"/>
+                <Slider x:Name="sldGreen"
+                        MaximumTrackColor="{StaticResource Tertiary}"
+                        MinimumTrackColor="{StaticResource Secondary}"
+                        ThumbColor="{StaticResource Secondary}"
+                         ThumbImageSource="katana.png"
+                        ValueChanged="slider_ValueChanged" />
+
+                <Label Text="Blue Value:" TextColor="White"/>
+                <Slider x:Name="sldBlue"
+                        MaximumTrackColor="{StaticResource Tertiary}"
+                        MinimumTrackColor="{StaticResource Secondary}"
+                        ThumbColor="{StaticResource Primary}"
+                        ThumbImageSource="shuriken.png"
+                        ValueChanged="slider_ValueChanged" />
+                
+                <Entry x:Name="txtHex"
+                       Placeholder="#RRGGBB"
+                       TextColor="Black"
+                       BackgroundColor="White"
+                       Completed="txtHex_Completed"
+                       HorizontalOptions="Center"
+                       WidthRequest="150"
+                       MaxLength="7"
+                       Margin="0,10,0,0"/>
+
+                <Frame HorizontalOptions="Center" BackgroundColor="PeachPuff">
+                    <HorizontalStackLayout>
+                        <Label x:Name="lblHex"                           
+                               Text="HEX Value: #000000"
+                               TextColor="White"
+                               VerticalOptions="Center" />
+                        <ImageButton Margin="10, 0, 10, 0"
+                                     BackgroundColor="White"
+                                     VerticalOptions="Center"  
+                                     Source="samurai.png"                               
+                                     WidthRequest="20" 
+                                     HeightRequest="20"/>
+                    </HorizontalStackLayout>
+                </Frame>
+           
+                <Button x:Name="btnRandom"
+                        Clicked="btnRandom_Clicked"
+                        BackgroundColor="{StaticResource Primary}"
+                        Text="Generate Random Color"/>
+            </VerticalStackLayout>
+        </Frame>
+    </Grid>
+
+</ContentPage>
